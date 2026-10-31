@@ -42,3 +42,10 @@ nav.querySelectorAll("a").forEach((a) => {
     : "Standard fermé · réouverture à 8h en semaine";
   el.classList.toggle("open", open);
 })();
+
+// Retour en haut de page
+const backtop = document.getElementById("backtop");
+if (backtop)
+  backtop.addEventListener("click", () =>
+    scrollTo({ top: 0, behavior: "smooth" }),
+  );

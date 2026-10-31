@@ -1325,3 +1325,447 @@ dialog .nv {
     transform: translateY(10px);
   }
 }
+
+/* ===== v5 : étapes du chantier ===== */
+.flow {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  margin-top: 36px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.flow-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+}
+.flow-tab {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 16px;
+  align-items: center;
+  text-align: left;
+  padding: 18px 18px 22px;
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  font: inherit;
+  color: var(--sub);
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.flow-tab:hover:not(.on) {
+  background: rgba(0, 0, 0, 0.03);
+}
+.flow-tab.on {
+  background: var(--soft);
+}
+.flow-tab i {
+  font-style: normal;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--line);
+  transition: 0.35s;
+}
+.flow-tab.on i {
+  background: var(--gold);
+  border-color: var(--gold);
+  transform: scale(1.1);
+}
+.flow-tab b {
+  display: block;
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+.flow-tab small {
+  display: block;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  font-size: 0.92rem;
+  transition:
+    max-height 0.4s,
+    opacity 0.4s;
+}
+.flow-tab.on small {
+  max-height: 44px;
+  opacity: 1;
+  margin-top: 2px;
+}
+.bar {
+  position: absolute;
+  left: 78px;
+  right: 20px;
+  bottom: 10px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.bar::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--gold) 0 12px,
+    transparent 12px 20px
+  );
+}
+.flow.run .flow-tab.on .bar::after {
+  animation: fill 7s linear forwards;
+}
+.flow.paused .bar::after {
+  animation-play-state: paused;
+}
+@keyframes fill {
+  to {
+    width: 100%;
+  }
+}
+.flow-view {
+  position: relative;
+  min-height: 460px;
+  background: linear-gradient(135deg, #dbe7f1, #f3ead7);
+}
+.flow-panel {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.7s,
+    visibility 0.7s;
+}
+.flow-panel.on {
+  opacity: 1;
+  visibility: visible;
+}
+.flow-panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.flow-panel.on img {
+  animation: kb 9s ease-out forwards;
+}
+@keyframes kb {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.cap {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 110px 32px 30px;
+  color: #fff;
+  background: linear-gradient(
+    to top,
+    rgba(11, 15, 23, 0.9),
+    rgba(11, 15, 23, 0.55) 55%,
+    transparent
+  );
+}
+.cap h3 {
+  font-size: 1.7rem;
+  margin: 6px 0 8px;
+}
+.cap p {
+  margin: 0 0 18px;
+  max-width: 44ch;
+  color: #e4e8ec;
+}
+.step-n {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+}
+.flow-panel.on .cap > * {
+  animation: navin 0.6s both;
+}
+.flow-panel.on .cap > *:nth-child(2) {
+  animation-delay: 0.08s;
+}
+.flow-panel.on .cap > *:nth-child(3) {
+  animation-delay: 0.16s;
+}
+.flow-panel.on .cap > *:nth-child(4) {
+  animation-delay: 0.24s;
+}
+@media (max-width: 860px) {
+  .flow {
+    grid-template-columns: 1fr;
+  }
+  .flow-tabs {
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 10px;
+    scrollbar-width: none;
+  }
+  .flow-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .flow-tab {
+    flex: 0 0 auto;
+    grid-template-columns: 36px auto;
+    gap: 10px;
+    padding: 12px 16px 18px;
+    scroll-snap-align: start;
+  }
+  .flow-tab i {
+    width: 36px;
+    height: 36px;
+  }
+  .flow-tab b {
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+  .flow-tab small {
+    display: none;
+  }
+  .bar {
+    left: 62px;
+    right: 16px;
+    bottom: 8px;
+  }
+  .flow-view {
+    min-height: 380px;
+  }
+  .cap {
+    padding: 90px 22px 22px;
+  }
+  .cap h3 {
+    font-size: 1.4rem;
+  }
+}
+
+/* ===== v5 : pied de page ===== */
+.site-foot {
+  margin-top: 80px;
+  background: var(--ink);
+  color: #aab2bb;
+  position: relative;
+  overflow: hidden;
+}
+.site-foot a {
+  color: #aab2bb;
+  text-decoration: none;
+}
+.site-foot .btn {
+  color: #fff;
+}
+.wrap-s {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.foot-cta {
+  background: linear-gradient(110deg, var(--blue), var(--mag) 55%, var(--gold));
+  background-size: 220% 100%;
+  animation: sweep 9s ease-in-out infinite alternate;
+  color: #fff;
+}
+.foot-cta-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 44px;
+}
+.foot-cta h2 {
+  margin: 0 0 6px;
+  color: #fff;
+}
+.foot-cta p {
+  margin: 0;
+  opacity: 0.9;
+}
+.foot-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.foot-cta .btn {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.foot-cta .btn:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--ink);
+  box-shadow: none;
+}
+.btn.ghost {
+  background: transparent;
+  border-color: #fff;
+  color: #fff;
+}
+.btn.ghost:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--ink);
+  box-shadow: none;
+}
+@keyframes sweep {
+  to {
+    background-position: 100% 0;
+  }
+}
+.foot-main {
+  display: grid;
+  grid-template-columns: 1.5fr 1.6fr 1fr 1.1fr;
+  gap: 40px;
+  padding-block: 64px 24px;
+}
+.logo-chip {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: #fff;
+}
+.foot-brand p {
+  margin: 18px 0;
+  max-width: 34ch;
+}
+.soc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.soc a {
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 99px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: 0.25s;
+}
+.soc a:hover {
+  background: #fff;
+  color: var(--ink);
+  border-color: #fff;
+}
+.foot-col h3 {
+  margin: 0 0 14px;
+  font-size: 0.95rem;
+  color: #fff;
+  letter-spacing: 0.01em;
+}
+.foot-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.foot-col ul.two-cols {
+  display: block;
+  columns: 2;
+  column-gap: 24px;
+}
+.two-cols li {
+  break-inside: avoid;
+}
+.foot-col a {
+  position: relative;
+  display: inline-block;
+  padding: 3px 0;
+  transition: color 0.2s;
+}
+.foot-col a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 1px;
+  height: 1px;
+  width: 0;
+  background: var(--gold);
+  transition: width 0.3s;
+}
+.foot-col a:hover {
+  color: #fff;
+}
+.foot-col a:hover::after {
+  width: 100%;
+}
+.foot-mark {
+  margin-top: 24px;
+  text-align: center;
+  font-weight: 800;
+  font-size: clamp(3.5rem, 17vw, 15rem);
+  line-height: 0.78;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  color: transparent;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0) 80%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  user-select: none;
+}
+.foot-bot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-block: 20px 28px;
+  font-size: 0.88rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 8px;
+}
+.backtop {
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 99px;
+  padding: 9px 16px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+.backtop:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+@media (max-width: 960px) {
+  .foot-main {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 540px) {
+  .foot-main {
+    grid-template-columns: 1fr;
+    padding-top: 48px;
+  }
+  .foot-col ul.two-cols {
+    columns: 1;
+  }
+  .foot-cta-in {
+    padding-block: 36px;
+  }
+}
