@@ -37,7 +37,7 @@
       t: "Cinéma Cinéville",
       p: "Pont-l’Abbé",
       c: "commerce",
-      i: "assets/img/LE_ROUX_TP_travaux-publics-voirie-parking-enrobé-aménagement-cinema-cineville-pont-l-abbe-finistere-bretagne-1.jpg",
+      i: "assets/img/LE_ROUX_TP_travaux-publics-voirie-parking-enrobé-aménagement-cinema-cineville-pont-l-abbe-finistere-bretagne-1.jpg",
     },
     {
       t: "Magasin Lidl",
