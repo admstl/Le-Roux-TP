@@ -37,13 +37,13 @@
       t: "Cinéma Cinéville",
       p: "Pont-l’Abbé",
       c: "commerce",
-      i: "assets/img/LE_ROUX_TP_travaux-publics-voirie-parking-enrobé-aménagement-cinema-cineville-pont-l-abbe-finistere-bretagne-1.jpg",
+      i: "assets/img/voirie-parking-enrobe-amenagement-cinema-cineville-pont-l-abbe-finistere-bretagne-1.jpg",
     },
     {
       t: "Magasin Lidl",
       p: "Plomeur",
       c: "commerce",
-      i: "assets/img/LE_ROUX_TP_travaux-publics-voirie-parking-enrobé-aménagement-LIDL-supermarche-plomeur-finistere-bretagne-1.jpg",
+      i: "assets/img/lidl-supermarche-plomeur-finistere-bretagne-1.jpg",
     },
     {
       t: "Travaux de terrassement",
@@ -75,7 +75,7 @@
       t: "Dune de la plage de Léhan",
       p: "Treffiagat",
       c: "enroch",
-      i: "./assets/img/Dune-plage-Léhan.jpeg",
+      i: "assets/img/dune-plage-lehan.jpeg",
     },
   ];
   const cats = {
