@@ -39,7 +39,7 @@ nav.querySelectorAll("a").forEach((a) => {
   const open = d >= 1 && d <= 5 && t >= 8 && t < 17.5;
   el.textContent = open
     ? "Standard ouvert jusqu’à 17h30 · Landudec"
-    : "Standard fermé · réouverture à 8h en semaine";
+    : "Standard fermé · réouverture à 8h30 en semaine";
   el.classList.toggle("open", open);
 })();
 
