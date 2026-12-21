@@ -27,7 +27,7 @@ nav.querySelectorAll("a").forEach((a) => {
   if (a.getAttribute("href") === here) a.classList.add("on");
 });
 
-// Statut du standard (lundi-vendredi 8h-17h30, heure de Paris)
+// Statut du standard (lundi-jeudi 8h30-17h, vendredi 8h30-16h30, heure de Paris)
 (function () {
   const el = document.getElementById("status");
   if (!el) return;
@@ -36,9 +36,10 @@ nav.querySelectorAll("a").forEach((a) => {
   );
   const t = n.getHours() + n.getMinutes() / 60;
   const d = n.getDay();
-  const open = d >= 1 && d <= 5 && t >= 8 && t < 17.5;
+  const close = d === 5 ? 16.5 : 17;
+  const open = d >= 1 && d <= 5 && t >= 8.5 && t < close;
   el.textContent = open
-    ? "Standard ouvert jusqu’à 17h30 · Landudec"
+    ? `Standard ouvert jusqu’à ${d === 5 ? "16h30" : "17h"} · Landudec`
     : "Standard fermé · réouverture à 8h30 en semaine";
   el.classList.toggle("open", open);
 })();
