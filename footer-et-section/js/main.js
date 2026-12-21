@@ -27,7 +27,7 @@ nav.querySelectorAll("a").forEach((a) => {
   if (a.getAttribute("href") === here) a.classList.add("on");
 });
 
-// Statut du standard (lundi-vendredi 8h-17h30, heure de Paris)
+// Statut du standard (lundi-jeudi 8h30-17h, vendredi 8h30-16h30, heure de Paris)
 (function () {
   const el = document.getElementById("status");
   if (!el) return;
